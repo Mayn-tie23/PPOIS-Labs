@@ -312,38 +312,43 @@ void testBoard() {
 }
 
 int main() {
-    testBoard();
-    Board board(42);
-    HintFinder hint;
-    CHECK(hint.find(board));
-    board.merge(hint.path());
+    try {
+        testBoard();
+        Board board(42);
+        HintFinder hint;
+        CHECK(hint.find(board));
+        board.merge(hint.path());
 
-    testWallet(); testScoreRecord(board);
-    testMoveHistory(board); testHintFinder(board);
-    testHintBooster(board); testUndoBooster(board);
-    testLevel(board); testDailyReward();
-    testAchievement(board); testPlayerProfile(board);
-    testLeaderboard(board); testSession();
-    testMoveBudget(board); testCombo();
-    testTileStatistics(board); testScoreGoal(board);
-    testMoveGoal(board); testTileGoal(board);
-    testShop(); testGameClock();
-    testTimedChallenge(board); testEnergy();
-    testEnergyShop(); testTutorial(board);
-    testGameSettings(); testDifficulty(board);
-    testBoardSnapshot(board); testReplay();
-    testChainStatistics(); testCoinReward();
-    testLoginStreak(); testTournament(board);
-    testPersonalBest(board); testPracticeMode();
-    testChallengeTicket(); testDailyChallenge(board);
-    testRewardBundle(); testSeason(board);
-    testProgressReport(board); testPuzzleAccount(board);
-    testBoosterPack(board); testMoveReview();
-    testGameMode(board); testTrainingPlan();
-    testRewardCenter(); testChallengeHub(board);
-    testPuzzleArchive(board); testGameStatistics(board);
-    testPuzzleGame(board);
+        testWallet(); testScoreRecord(board);
+        testMoveHistory(board); testHintFinder(board);
+        testHintBooster(board); testUndoBooster(board);
+        testLevel(board); testDailyReward();
+        testAchievement(board); testPlayerProfile(board);
+        testLeaderboard(board); testSession();
+        testMoveBudget(board); testCombo();
+        testTileStatistics(board); testScoreGoal(board);
+        testMoveGoal(board); testTileGoal(board);
+        testShop(); testGameClock();
+        testTimedChallenge(board); testEnergy();
+        testEnergyShop(); testTutorial(board);
+        testGameSettings(); testDifficulty(board);
+        testBoardSnapshot(board); testReplay();
+        testChainStatistics(); testCoinReward();
+        testLoginStreak(); testTournament(board);
+        testPersonalBest(board); testPracticeMode();
+        testChallengeTicket(); testDailyChallenge(board);
+        testRewardBundle(); testSeason(board);
+        testProgressReport(board); testPuzzleAccount(board);
+        testBoosterPack(board); testMoveReview();
+        testGameMode(board); testTrainingPlan();
+        testRewardCenter(); testChallengeHub(board);
+        testPuzzleArchive(board); testGameStatistics(board);
+        testPuzzleGame(board);
 
-    std::cout << "Tests passed\n";
-    return 0;
+        std::cout << "Tests passed\n";
+        return 0;
+    }
+    catch (...) {
+        return 1;
+    }
 }
