@@ -1,0 +1,31 @@
+name: Lab 4 CI
+on:
+  push:
+    paths: ['lab4/**', '.github/workflows/lab4.yml']
+    tags: ['lab4-v*']
+  pull_request:
+    paths: ['lab4/**', '.github/workflows/lab4.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcovr cppcheck
+      - run: cmake -S lab4 -B lab4/build -DENABLE_COVERAGE=ON
+      - run: cmake --build lab4/build -j2
+      - run: ctest --test-dir lab4/build --output-on-failure
+      - run: gcovr --root lab4 --filter '.*lab4/include/.*' --fail-under-line 91 --print-summary
+      - run: cppcheck --enable=warning,performance,portability --error-exitcode=1 --std=c++17 -I lab4/include lab4/src lab4/include
+  release:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/lab4-v')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S lab4 -B lab4/build -DBUILD_TESTING=OFF "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"
+      - run: cmake --build lab4/build --config Release
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: lab4/build/Release/Lab4App.exe
